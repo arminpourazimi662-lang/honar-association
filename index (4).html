@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11110f">
+<title>انجمن هنر | علامه حلی ۱</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+:root{--bg:#11110f;--surface:#191916;--gold:#d7ad72;--cream:#eee5d7;--muted:#99958d;--border:rgba(215,173,114,.17)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--bg);color:var(--cream);font-family:'Vazirmatn',Tahoma,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}button,input,textarea,select{font-family:inherit}
+.container{width:min(1150px,90%);margin:auto}
+header{position:fixed;top:0;width:100%;z-index:1000;background:rgba(17,17,15,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.navbar{height:82px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px}.logo-icon{width:43px;height:43px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:23px;border-radius:12px}
+.logo h2{font-size:16px;font-weight:800}.logo span{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}
+.nav-links{display:flex;align-items:center;gap:30px}.nav-links a{font-size:13px;color:#c2bdb3;transition:.3s}.nav-links a:hover{color:var(--gold)}.nav-join{border:1px solid var(--gold);color:var(--gold)!important;padding:10px 20px;border-radius:8px}
+.menu-btn{display:none;background:none;border:0;color:var(--gold);font-size:27px;cursor:pointer}
+.hero{min-height:750px;padding-top:82px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:600px;height:600px;border:1px solid rgba(215,173,114,.07);border-radius:50%;left:-230px;top:70px;box-shadow:0 0 0 70px rgba(215,173,114,.018),0 0 0 140px rgba(215,173,114,.012)}
+.hero-content{position:relative;z-index:1;max-width:760px;animation:appear 1s ease}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;margin-bottom:25px;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:35px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(42px,7vw,78px);line-height:1.5;font-weight:900;margin-bottom:20px}.hero h1 span{color:var(--gold)}
+.hero-description{max-width:550px;color:var(--muted);line-height:2.4;font-size:15px}
+.hero-buttons{display:flex;gap:14px;margin-top:35px;flex-wrap:wrap}
+.btn{padding:14px 27px;border-radius:8px;font-size:13px;font-weight:600;transition:.3s;cursor:pointer;display:inline-block}
+.btn-primary{background:var(--gold);color:#17140f}.btn-primary:hover{background:#f0c58a;transform:translateY(-4px)}
+.btn-outline{border:1px solid var(--border);color:var(--cream)}.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-bottom{position:absolute;bottom:30px;width:100%;display:flex;justify-content:space-between;color:#77736b;font-size:10px;letter-spacing:2px}
+section{padding:110px 0}.section-heading{margin-bottom:55px}.section-heading small{color:var(--gold);font-size:12px;letter-spacing:2px}.section-heading h2{font-size:32px;margin-top:13px;font-weight:800}.section-heading p{color:var(--muted);margin-top:12px;font-size:13px;line-height:2}
+.about,.events,.join{background:#171714;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:65px;align-items:center}.about-text{color:var(--muted);line-height:2.8;font-size:14px}.about-text strong{color:var(--gold)}
+.about-box{border:1px solid var(--border);padding:38px;border-radius:14px;background:var(--surface);text-align:center}.about-symbol{font-size:55px;color:var(--gold);margin-bottom:15px}.about-box h3{font-size:20px;margin-bottom:12px}.about-box p{font-size:12px;color:var(--muted);line-height:2.3}
+.activities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.activity-card{padding:30px 25px;border:1px solid var(--border);border-radius:12px;background:var(--surface);transition:.35s;position:relative;overflow:hidden}.activity-card:hover{transform:translateY(-8px);border-color:var(--gold);background:#201f1a}.card-number{font-size:35px;color:var(--gold);font-weight:300;margin-bottom:20px}.activity-card h3{font-size:17px;margin-bottom:13px}.activity-card p{color:var(--muted);font-size:12px;line-height:2.3}.activity-card span{display:block;color:var(--gold);font-size:11px;margin-top:22px}
+.event-list{display:grid;gap:14px}.event-item{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:25px 30px;background:var(--surface);border:1px solid var(--border);border-radius:10px;transition:.3s}.event-item:hover{border-color:var(--gold);transform:translateX(-5px)}.event-item h3{font-size:15px;margin-bottom:7px}.event-item p{color:var(--muted);font-size:11px}.event-tag{color:var(--gold);font-size:11px;white-space:nowrap;border:1px solid var(--border);padding:8px 13px;border-radius:6px}
+.members-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.member{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:30px;text-align:center;transition:.3s}.member:hover{border-color:var(--gold)}.member-icon{width:65px;height:65px;border:1px solid var(--gold);color:var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;font-size:24px}.member h3{font-size:15px;margin-bottom:7px}.member p{font-size:11px;color:var(--muted)}
+.join-box{max-width:700px;margin:auto;background:var(--surface);padding:45px;border:1px solid var(--border);border-radius:15px}.join-box h3{font-size:23px;margin-bottom:12px}.join-box>p{color:var(--muted);font-size:12px;line-height:2.3;margin-bottom:30px}
+.join-box, .join-box form, .form-group{position:relative;z-index:2}.form-group{margin-bottom:20px}.form-group label{display:block;font-size:12px;margin-bottom:10px;color:#d4c9b9}.form-group input,.form-group textarea,.form-group select{display:block;position:relative;z-index:3;width:100%;min-height:50px;background:#11110f;border:1px solid var(--border);border-radius:7px;padding:14px;color:white;outline:none;font-size:16px;pointer-events:auto;touch-action:manipulation;user-select:text;-webkit-user-select:text;-webkit-appearance:none;appearance:none}.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(215,173,114,.12)}.form-group textarea{min-height:110px;resize:vertical;touch-action:pan-y}.form-group select option{background:#191916}.submit-btn{width:100%;border:0}.form-message{margin-top:18px;font-size:12px;color:var(--gold);text-align:center;line-height:2}
+footer{padding:45px 0;border-top:1px solid var(--border)}.footer-content{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.footer-content p{color:var(--muted);font-size:11px}.footer-brand{color:var(--gold);font-weight:800;font-size:15px}
+.reveal{opacity:1;transform:none;transition:transform .5s ease}.reveal.show{opacity:1;transform:translateY(0)}
+@keyframes appear{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.nav-links{position:absolute;top:82px;right:0;width:100%;background:#171714;display:none;flex-direction:column;padding:25px;border-bottom:1px solid var(--border);gap:23px}.nav-links.active{display:flex}.menu-btn{display:block}.about-grid{grid-template-columns:1fr;gap:35px}.activities-grid,.members-grid{grid-template-columns:repeat(2,1fr)}.hero{min-height:680px}}
+@media(max-width:550px){.activities-grid,.members-grid{grid-template-columns:1fr}.hero h1{font-size:43px}.hero-description{font-size:13px}section{padding:75px 0}.section-heading h2{font-size:26px}.event-item{align-items:flex-start;flex-direction:column}.join-box{padding:25px}.hero-bottom{font-size:8px}}
+
+.admin-overlay{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+.admin-overlay.active{display:flex}
+.admin-dialog{width:min(720px,100%);max-height:90vh;overflow-y:auto;background:#191916;border:1px solid var(--gold);border-radius:16px;padding:28px;box-shadow:0 20px 70px #0009}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}
+.admin-head h2{font-size:22px}.admin-close{background:none;border:1px solid var(--border);color:var(--cream);border-radius:8px;padding:8px 13px;font-size:20px;cursor:pointer}
+.admin-note{color:var(--muted);font-size:12px;line-height:2;margin:12px 0 20px}
+.admin-section{border-top:1px solid var(--border);padding-top:22px;margin-top:22px}
+.admin-section h3{font-size:16px;margin-bottom:16px;color:var(--gold)}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap}
+.admin-list{display:grid;gap:10px;margin-top:14px}
+.admin-entry{border:1px solid var(--border);border-radius:9px;padding:13px;font-size:12px;line-height:2}
+.admin-entry strong{color:var(--gold)}
+.admin-entry button{margin-top:8px}
+.admin-error{color:#ff9b8e;font-size:12px;margin-top:12px}
+.admin-hidden{display:none!important}
+.admin-login{max-width:430px;margin:auto}
+.admin-empty{font-size:12px;color:var(--muted);padding:12px 0}
+@media(max-width:850px){.admin-overlay{align-items:flex-start;padding:12px}.admin-dialog{margin:12px 0;max-height:none}.nav-links .nav-join{width:100%;text-align:center}}
+
+</style>
+</head>
+<body>
+<header><div class="container navbar">
+<a href="#home" class="logo"><div class="logo-icon">آ</div><div><h2>انجمن هنر</h2><span>ALLAMEH HELLI 1</span></div></a>
+<nav class="nav-links" id="navLinks"><a href="#home">خانه</a><a href="#about">درباره ما</a><a href="#activities">فعالیت‌ها</a><a href="#events">رویدادها</a><a href="#members">اعضا</a><a href="#join" class="nav-join">عضویت در انجمن</a><a href="#" id="adminOpen" class="nav-join">پنل مدیر</a></nav>
+<button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="container"><div class="hero-content">
+<div class="eyebrow">ALLAMEH HELLI 1 · ART SOCIETY</div>
+<h1>هنر، فراتر<br>از یک <span>قاب.</span></h1>
+<p class="hero-description">هنر فقط خلق یک اثر نیست؛ راهی برای دیدن جهان از زاویه‌ای متفاوت است. به انجمن هنر علامه حلی ۱ خوش آمدید؛ جایی برای اندیشه، خلاقیت و کشف استعدادهای تازه.</p>
+<div class="hero-buttons"><a href="#about" class="btn btn-primary">درباره انجمن</a><a href="#join" class="btn btn-outline">به ما بپیوندید ←</a></div>
+</div></div><div class="container hero-bottom"><span>CREATIVITY · CULTURE · ART</span><span>EST. ALLAMEH HELLI 1</span></div></section>
+<section class="about" id="about"><div class="container"><div class="about-grid"><div class="reveal"><div class="section-heading"><small>WHO WE ARE</small><h2>درباره انجمن هنر</h2></div><p class="about-text">انجمن هنر، فضایی برای رشد خلاقیت، تجربه فعالیت‌های هنری و آشنایی با دنیای گسترده هنر است.<br>ما باور داریم هر دانش‌آموز می‌تواند با نگاه متفاوت خود، اثری ارزشمند خلق کند.<br>هدف ما ایجاد محیطی پویا برای <strong>یادگیری، همکاری، تجربه و شکوفایی استعدادها</strong> است.</p></div><div class="about-box reveal"><div class="about-symbol">✳</div><h3>نگاهی متفاوت به جهان</h3><p>از موسیقی و ادبیات تا هنرهای تجسمی؛ هر ایده می‌تواند آغاز یک اتفاق هنری باشد.</p></div></div></div></section>
+<section id="activities"><div class="container"><div class="section-heading reveal"><small>WHAT WE DO</small><h2>حوزه‌های فعالیت</h2><p>دنیایی از تجربه‌های هنری و فرصت‌های خلاقانه</p></div><div class="activities-grid">
+<article class="activity-card reveal"><div class="card-number">01</div><h3>موسیقی</h3><p>آشنایی با سازها، موسیقی ایرانی و جهانی و برگزاری برنامه‌های موسیقایی.</p><span>EXPLORE MUSIC</span></article>
+<article class="activity-card reveal"><div class="card-number">02</div><h3>هنرهای تجسمی</h3><p>نقاشی، طراحی، گرافیک و تجربه شیوه‌های مختلف بیان بصری.</p><span>VISUAL ARTS</span></article>
+<article class="activity-card reveal"><div class="card-number">03</div><h3>ادبیات و شعر</h3><p>شعرخوانی، نویسندگی، معرفی آثار ادبی و کشف جهان واژه‌ها.</p><span>LITERATURE</span></article>
+<article class="activity-card reveal"><div class="card-number">04</div><h3>عکاسی</h3><p>نگاه هنری به دنیای اطراف و یادگیری اصول ثبت لحظه‌ها.</p><span>PHOTOGRAPHY</span></article>
+<article class="activity-card reveal"><div class="card-number">05</div><h3>نمایش و تئاتر</h3><p>تجربه بازیگری، اجرا، نمایشنامه‌نویسی و فعالیت‌های نمایشی.</p><span>PERFORMANCE</span></article>
+<article class="activity-card reveal"><div class="card-number">06</div><h3>رویدادهای هنری</h3><p>برگزاری جشنواره‌ها، مسابقات، نمایشگاه‌ها و برنامه‌های فرهنگی.</p><span>ART EVENTS</span></article>
+</div></div></section>
+<section class="events" id="events"><div class="container"><div class="section-heading reveal"><small>NEWS & EVENTS</small><h2>اخبار و رویدادها</h2><p>تازه‌ترین برنامه‌ها و اتفاقات انجمن هنر</p></div><div class="event-list">
+<article class="event-item reveal"><div><h3>جشنواره هنری فردا</h3><p>اطلاع‌رسانی درباره برنامه‌ها و فعالیت‌های جشنواره هنری</p></div><span class="event-tag">جشنواره</span></article>
+<article class="event-item reveal"><div><h3>معرفی سازهای ایرانی</h3><p>آشنایی با تاریخچه و ویژگی‌های سازهای موسیقی سنتی ایران</p></div><span class="event-tag">موسیقی</span></article>
+<article class="event-item reveal"><div><h3>فراخوان فعالیت‌های هنری</h3><p>دعوت از دانش‌آموزان علاقه‌مند برای همکاری با انجمن</p></div><span class="event-tag">فراخوان</span></article>
+</div></div></section>
+<section id="members"><div class="container"><div class="section-heading reveal"><small>OUR TEAM</small><h2>تیم انجمن هنر</h2><p>افرادی که برای گسترش فعالیت‌های هنری تلاش می‌کنند</p></div><div class="members-grid">
+<article class="member reveal"><div class="member-icon">✦</div><h3>مدیریت انجمن</h3><p>برنامه‌ریزی و هماهنگی فعالیت‌ها</p></article>
+<article class="member reveal"><div class="member-icon">✧</div><h3>واحد اجرایی</h3><p>برگزاری رویدادها و برنامه‌ها</p></article>
+<article class="member reveal"><div class="member-icon">❖</div><h3>واحد رسانه</h3><p>اطلاع‌رسانی و تولید محتوای هنری</p></article>
+</div></div></section>
+<section class="join" id="join"><div class="container"><div class="join-box reveal"><h3>به خانواده هنری ما بپیوندید.</h3><p>اگر به هنر علاقه دارید و دوست دارید در فعالیت‌های انجمن شرکت کنید، فرم زیر را تکمیل کنید.</p>
+<form id="joinForm">
+<div class="form-group"><label for="fullname">نام و نام خانوادگی</label><input type="text" inputmode="text" autocomplete="name" id="fullname" placeholder="نام خود را وارد کنید" required></div>
+<div class="form-group"><label for="grade">پایه تحصیلی</label><select id="grade" required><option value="">انتخاب پایه</option><option>هفتم</option><option>هشتم</option><option>نهم</option><option>دهم</option><option>یازدهم</option><option>دوازدهم</option></select></div>
+<div class="form-group"><label for="interest">حوزه مورد علاقه</label><select id="interest" required><option value="">انتخاب حوزه</option><option>موسیقی</option><option>هنرهای تجسمی</option><option>ادبیات و شعر</option><option>عکاسی</option><option>نمایش و تئاتر</option><option>فعالیت‌های اجرایی</option><option>سایر</option></select></div>
+<div class="form-group"><label for="description">درباره علاقه و توانایی‌های خود بنویسید</label><textarea id="description" inputmode="text" placeholder="چند خط درباره خودتان بنویسید..."></textarea></div>
+<button type="submit" class="btn btn-primary submit-btn">ثبت درخواست عضویت</button><div id="form-message" class="form-message"></div>
+</form></div></div></section>
+</main>
+
+<div class="admin-overlay" id="adminOverlay" aria-hidden="true">
+  <div class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="admin-head">
+      <h2 id="adminTitle">پنل مدیریت انجمن</h2>
+      <button class="admin-close" id="adminClose" type="button" aria-label="بستن">×</button>
+    </div>
+
+    <div id="adminLogin" class="admin-login">
+      <p class="admin-note">برای ورود به پنل مدیریت، رمز عبور را وارد کنید.</p>
+      <div class="form-group">
+        <label for="adminPassword">رمز عبور مدیر</label>
+        <input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز عبور را وارد کنید">
+      </div>
+      <button class="btn btn-primary submit-btn" id="adminLoginBtn" type="button">ورود به پنل</button>
+      <div class="admin-error" id="adminError"></div>
+      
+    </div>
+
+    <div id="adminDashboard" class="admin-hidden">
+      <p class="admin-note">از این بخش می‌توانید اطلاعیه اضافه کنید و درخواست‌های عضویت ثبت‌شده روی همین دستگاه را ببینید.</p>
+
+      <div class="admin-section">
+        <h3>افزودن اطلاعیه جدید</h3>
+        <div class="form-group">
+          <label for="announcementTitle">عنوان اطلاعیه</label>
+          <input id="announcementTitle" type="text" placeholder="عنوان رویداد یا اطلاعیه">
+        </div>
+        <div class="form-group">
+          <label for="announcementText">توضیحات</label>
+          <textarea id="announcementText" placeholder="توضیحات اطلاعیه را بنویسید"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="announcementCategory">دسته‌بندی</label>
+          <select id="announcementCategory">
+            <option>اطلاعیه</option><option>جشنواره</option><option>موسیقی</option><option>فراخوان</option><option>کارگاه</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="addAnnouncement" type="button">انتشار اطلاعیه</button>
+        <div class="admin-error" id="announcementMessage"></div>
+        <div class="admin-list" id="adminAnnouncements"></div>
+      </div>
+
+      <div class="admin-section">
+        <h3>درخواست‌های عضویت</h3>
+        <div class="admin-list" id="adminRegistrations"></div>
+      </div>
+
+      <div class="admin-section admin-actions">
+        <button class="btn btn-outline" id="adminLogout" type="button">خروج از پنل</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="container footer-content"><div><div class="footer-brand">انجمن هنر | علامه حلی ۱</div><p>جایی برای اندیشه، خلاقیت و آفرینش</p></div><p>© <span id="year"></span> All Rights Reserved</p></div></footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const ADMIN_PASSWORD = 'art@05';
+
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const adminOpen = document.getElementById('adminOpen');
+    const adminOverlay = document.getElementById('adminOverlay');
+    const adminClose = document.getElementById('adminClose');
+    const adminLogin = document.getElementById('adminLogin');
+    const adminDashboard = document.getElementById('adminDashboard');
+    const adminPassword = document.getElementById('adminPassword');
+    const adminError = document.getElementById('adminError');
+
+    function readStorage(key) {
+        try {
+            return JSON.parse(localStorage.getItem(key) || '[]');
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function writeStorage(key, value) {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+            return true;
+        } catch (error) {
+            return false;
+        }
+    }
+
+    if (menuBtn && navLinks) {
+        menuBtn.addEventListener('click', function () {
+            const isOpen = navLinks.classList.toggle('active');
+            menuBtn.textContent = isOpen ? '×' : '☰';
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navLinks.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                if (link.id !== 'adminOpen') {
+                    navLinks.classList.remove('active');
+                    menuBtn.textContent = '☰';
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    }
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(function (element) {
+            observer.observe(element);
+        });
+    }
+
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+
+    function showAdmin() {
+        adminOverlay.classList.add('active');
+        adminOverlay.setAttribute('aria-hidden', 'false');
+        adminLogin.classList.remove('admin-hidden');
+        adminDashboard.classList.add('admin-hidden');
+        adminPassword.value = '';
+        adminError.textContent = '';
+        setTimeout(function () { adminPassword.focus(); }, 100);
+    }
+
+    function closeAdmin() {
+        adminOverlay.classList.remove('active');
+        adminOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    adminOpen.addEventListener('click', function (event) {
+        event.preventDefault();
+        navLinks.classList.remove('active');
+        menuBtn.textContent = '☰';
+        showAdmin();
+    });
+
+    adminClose.addEventListener('click', closeAdmin);
+    adminOverlay.addEventListener('click', function (event) {
+        if (event.target === adminOverlay) closeAdmin();
+    });
+
+    function loginAdmin() {
+        if (adminPassword.value === ADMIN_PASSWORD) {
+            adminError.textContent = '';
+            adminLogin.classList.add('admin-hidden');
+            adminDashboard.classList.remove('admin-hidden');
+            renderAnnouncements();
+            renderRegistrations();
+        } else {
+            adminError.textContent = 'رمز عبور اشتباه است.';
+            adminPassword.focus();
+            adminPassword.select();
+        }
+    }
+
+    document.getElementById('adminLoginBtn').addEventListener('click', loginAdmin);
+    adminPassword.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') loginAdmin();
+    });
+
+    document.getElementById('adminLogout').addEventListener('click', function () {
+        closeAdmin();
+        adminDashboard.classList.add('admin-hidden');
+        adminLogin.classList.remove('admin-hidden');
+    });
+
+    function renderAnnouncements() {
+        const list = readStorage('artAnnouncements');
+        const container = document.getElementById('adminAnnouncements');
+        container.replaceChildren();
+
+        if (!list.length) {
+            container.innerHTML = '<p class="admin-empty">هنوز اطلاعیه‌ای اضافه نشده است.</p>';
+            return;
+        }
+
+        list.forEach(function (item, index) {
+            const entry = document.createElement('div');
+            entry.className = 'admin-entry';
+            const title = document.createElement('strong');
+            title.textContent = item.title + ' — ' + item.category;
+            const description = document.createElement('p');
+            description.textContent = item.description;
+            const remove = document.createElement('button');
+            remove.className = 'btn btn-outline';
+            remove.type = 'button';
+            remove.textContent = 'حذف اطلاعیه';
+            remove.addEventListener('click', function () {
+                const updated = readStorage('artAnnouncements');
+                updated.splice(index, 1);
+                writeStorage('artAnnouncements', updated);
+                renderAnnouncements();
+                renderPublicAnnouncements();
+            });
+            entry.append(title, description, remove);
+            container.appendChild(entry);
+        });
+    }
+
+    function renderPublicAnnouncements() {
+        const container = document.querySelector('#events .event-list');
+        const saved = readStorage('artAnnouncements');
+        container.querySelectorAll('[data-custom-announcement="true"]').forEach(function (node) {
+            node.remove();
+        });
+        saved.forEach(function (item) {
+            const article = document.createElement('article');
+            article.className = 'event-item';
+            article.dataset.customAnnouncement = 'true';
+            const content = document.createElement('div');
+            const title = document.createElement('h3');
+            title.textContent = item.title;
+            const description = document.createElement('p');
+            description.textContent = item.description;
+            const tag = document.createElement('span');
+            tag.className = 'event-tag';
+            tag.textContent = item.category;
+            content.append(title, description);
+            article.append(content, tag);
+            container.prepend(article);
+        });
+    }
+
+    document.getElementById('addAnnouncement').addEventListener('click', function () {
+        const title = document.getElementById('announcementTitle').value.trim();
+        const description = document.getElementById('announcementText').value.trim();
+        const category = document.getElementById('announcementCategory').value;
+        const message = document.getElementById('announcementMessage');
+
+        if (!title || !description) {
+            message.textContent = 'لطفاً عنوان و توضیحات را وارد کنید.';
+            return;
+        }
+
+        const announcements = readStorage('artAnnouncements');
+        announcements.unshift({ title: title, description: description, category: category });
+        if (!writeStorage('artAnnouncements', announcements)) {
+            message.textContent = 'ذخیره‌سازی در این مرورگر در دسترس نیست.';
+            return;
+        }
+
+        document.getElementById('announcementTitle').value = '';
+        document.getElementById('announcementText').value = '';
+        message.textContent = 'اطلاعیه اضافه شد.';
+        renderAnnouncements();
+        renderPublicAnnouncements();
+    });
+
+    function renderRegistrations() {
+        const registrations = readStorage('artRegistrations');
+        const container = document.getElementById('adminRegistrations');
+        container.replaceChildren();
+
+        if (!registrations.length) {
+            container.innerHTML = '<p class="admin-empty">هنوز درخواستی روی این دستگاه ذخیره نشده است.</p>';
+            return;
+        }
+
+        registrations.forEach(function (item) {
+            const entry = document.createElement('div');
+            entry.className = 'admin-entry';
+            const details = document.createElement('p');
+            details.textContent = 'نام: ' + item.name + ' | پایه: ' + item.grade + ' | علاقه: ' + item.interest;
+            const description = document.createElement('p');
+            description.textContent = 'توضیحات: ' + (item.description || 'ثبت نشده');
+            entry.append(details, description);
+            container.appendChild(entry);
+        });
+    }
+
+    const form = document.getElementById('joinForm');
+    if (form) {
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const fullname = document.getElementById('fullname').value.trim();
+            const grade = document.getElementById('grade').value;
+            const interest = document.getElementById('interest').value;
+            const description = document.getElementById('description').value.trim();
+            const message = document.getElementById('form-message');
+
+            if (!fullname || !grade || !interest) {
+                message.textContent = 'لطفاً نام، پایه تحصیلی و حوزه مورد علاقه را تکمیل کنید.';
+                return;
+            }
+
+            const registrations = readStorage('artRegistrations');
+            registrations.push({
+                name: fullname,
+                grade: grade,
+                interest: interest,
+                description: description,
+                createdAt: new Date().toISOString()
+            });
+
+            if (!writeStorage('artRegistrations', registrations)) {
+                message.textContent = 'ذخیره درخواست ممکن نشد؛ مرورگر اجازه ذخیره‌سازی نداده است.';
+                return;
+            }
+
+            message.textContent = 'درخواست شما ثبت شد. سپاس از همراهی شما!';
+            form.reset();
+        });
+    }
+
+    renderPublicAnnouncements();
+});
+</script>
+
+</body>
+</html>
